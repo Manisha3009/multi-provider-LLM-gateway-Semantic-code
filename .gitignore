@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets: only the empty template is committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# vercel
+.vercel/
+
+# tests, logs, OS and editors
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

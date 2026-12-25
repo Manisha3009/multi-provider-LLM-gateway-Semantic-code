@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  /* Brand surfaces */
+  --ivory: #fffdf7;
+  --lavender: #f0eafe;
+  --sage: #e4f0e5;
+  --peach: #fff0e5;
+  --rose: #f8e8ec;
+  --charcoal: #34343d;
+  --grey: #f4f3f1;
+
+  --background: var(--ivory);
+  --foreground: var(--charcoal);
+  --card: #ffffff;
+  --popover: #ffffff;
+  --primary: #5b3f99;
+  --primary-foreground: #ffffff;
+  --secondary: var(--grey);
+  --muted: var(--grey);
+  --muted-foreground: #696773;
+  --accent: var(--lavender);
+  --destructive: #a8324a;
+  --border: #e9e5dc;
+  --input: #dcd7cc;
+  --ring: #8a6fc9;
+  --radius: 0.75rem;
+
+  /* Text on the pastel surfaces, all at least 4.5:1 */
+  --plum-ink: #4b3283;
+  --sage-ink: #2f5f3c;
+  --peach-ink: #8a4516;
+  --rose-ink: #8e2b45;
+
+  /* Chart marks. The order is checked for colour-blind separation. */
+  --chart-violet: #6f4fb0;
+  --chart-amber: #c08417;
+  --chart-rose: #b8446f;
+  --chart-green: #5e9c4a;
+  --chart-neutral: #bdb8ae;
+  --chart-grid: #efece5;
+}
+
+@theme inline {
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-popover: var(--popover);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-lavender: var(--lavender);
+  --color-sage: var(--sage);
+  --color-peach: var(--peach);
+  --color-rose: var(--rose);
+  --color-plum-ink: var(--plum-ink);
+  --color-sage-ink: var(--sage-ink);
+  --color-peach-ink: var(--peach-ink);
+  --color-rose-ink: var(--rose-ink);
+  --color-chart-violet: var(--chart-violet);
+  --color-chart-amber: var(--chart-amber);
+  --color-chart-rose: var(--chart-rose);
+  --color-chart-green: var(--chart-green);
+  --color-chart-neutral: var(--chart-neutral);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --shadow-card: 0 1px 2px rgb(52 52 61 / 0.04), 0 6px 20px -8px rgb(52 52 61 / 0.08);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: light;
+    scrollbar-gutter: stable;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1, h2, h3 {
+    @apply text-balance;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled), summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+/* Answers are Markdown written by a model. */
+.answer {
+  @apply text-[15px] leading-relaxed break-words;
+}
+.answer > * + * { margin-top: 0.75em; }
+.answer h1, .answer h2, .answer h3, .answer h4 { @apply font-semibold; }
+.answer ul { @apply list-disc pl-5; }
+.answer ol { @apply list-decimal pl-5; }
+.answer li + li { margin-top: 0.25em; }
+.answer a { @apply text-primary underline underline-offset-2; }
+.answer code { @apply rounded bg-muted px-1 py-0.5 font-mono text-[0.87em]; }
+.answer pre { @apply overflow-x-auto rounded-lg border bg-muted p-3; }
+.answer pre code { @apply bg-transparent p-0; }
+.answer blockquote { @apply border-l-2 border-input pl-3 text-muted-foreground; }
+.answer table { @apply block overflow-x-auto text-sm; }
+.answer th, .answer td { @apply border px-2 py-1 text-left; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
